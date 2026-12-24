@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REDVPN Admin — MVP</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0a0c10; color: #eef2f7; margin: 0; padding: 24px; }
+    .bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, button { background: #141923; color: #fff; border: 1px solid #2b3446; border-radius: 6px; padding: 9px 12px; }
+    button { background: #e11d48; border-color: #e11d48; font-weight: 700; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; background: #111620; }
+    th, td { padding: 10px; border-bottom: 1px solid #222a3a; text-align: left; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h2>REDVPN MVP — Устройства и ключове</h2>
+  <div class="bar">
+    <input id="apiUrl" value="http://127.0.0.1:4010" placeholder="API URL" />
+    <input id="token" type="password" placeholder="x-admin-token" />
+    <button onclick="loadDevices()">Зареди</button>
+  </div>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Клиент</th><th>Устройство</th><th>IP</th><th>Регион</th><th>Статус</th><th>Действие</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    async function loadDevices() {
+      const base = document.getElementById("apiUrl").value.replace(/\/$/, "");
+      const token = document.getElementById("token").value;
+      const r = await fetch(`${base}/api/devices`, { headers: { "x-admin-token": token } });
+      const data = await r.json();
+      const tbody = document.getElementById("rows");
+      tbody.innerHTML = "";
+      for (const d of (data.devices || [])) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${d.id}</td><td>${d.email}</td><td>${d.device_name}</td>
+          <td>${d.assigned_ip}</td><td>${d.region}</td>
+          <td>${d.revoked ? "REVOKED" : "ACTIVE"}</td>
+          <td>${d.revoked ? "-" : `<button onclick="revokeDev(${d.id})">Revoke</button>`}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+    async function revokeDev(id) {
+      const base = document.getElementById("apiUrl").value.replace(/\/$/, "");
+      const token = document.getElementById("token").value;
+      await fetch(`${base}/api/devices/${id}/revoke`, { method: "POST", headers: { "x-admin-token": token } });
+      loadDevices();
+    }
+  </script>
+</body>
+</html>

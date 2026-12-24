@@ -1,0 +1,13 @@
+[Unit]
+Description=REDVPN Persistent Orbot Proxy Bridge
+After=network.target wg-quick@wg0.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/opt/redvpn-mvp/api/.env
+ExecStart=/opt/redvpn-mvp/server/redvpn-orbot-bridge.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REDVPN — RED SOFTWARE TEAM LTD</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --panel: #10131b;
+      --red: #ff1e38;
+      --red-dim: rgba(255, 30, 56, 0.22);
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --border: #232938;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% -10%, var(--red-dim), var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .brand { font-weight: 800; letter-spacing: 0.08em; color: var(--red); }
+    .hero { padding: 48px 0 32px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 0 0 12px; }
+    .sub { color: var(--muted); max-width: 68ch; margin: 0 0 24px; }
+    .cta { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .price { font-size: 1.6rem; font-weight: 800; color: var(--red); margin: 8px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--panel); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
+    th { color: var(--muted); font-weight: 600; }
+    footer { margin-top: 44px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">REDVPN // REDSOFTWARETEAM-LTD</div>
+      <div style="color:var(--muted);font-size:0.9rem;">WireGuard Infrastructure</div>
+    </header>
+
+    <section class="hero">
+      <h1>Криптирана мрежа за екипи и устройства</h1>
+      <p class="sub">
+        Практичен VPN слой върху WireGuard с централизирано управление на ключове, лимит на устройства и прозрачна политика за логове — без нереалистични маркетингови обещания.
+      </p>
+      <a class="cta" href="#plans">Виж плановете</a>
+    </section>
+
+    <section id="plans">
+      <h2>Примерни планове (за тестове)</h2>
+      <div class="grid">
+        <div class="card"><strong>FREE</strong><div class="price">0 €</div><div>1 устройство · базов тест</div></div>
+        <div class="card"><strong>BASIC</strong><div class="price">3,99 € / мес.</div><div>2 устройства · DNS защита</div></div>
+        <div class="card"><strong>PRO</strong><div class="price">6,99 € / мес.</div><div>5 устройства · Kill Switch</div></div>
+        <div class="card"><strong>BUSINESS</strong><div class="price">14,99 € / мес.</div><div>10 устройства · екипен достъп</div></div>
+      </div>
+    </section>
+
+    <section style="margin-top:36px;">
+      <h2>Сравнение с пазара</h2>
+      <table>
+        <thead>
+          <tr><th>Категория</th><th>Фокус</th><th>Силна страна</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Глобални B2C VPN</td><td>Масов трафик и стрийминг</td><td>Голям брой локации и готови приложения</td></tr>
+          <tr><td>Mesh / Business VPN</td><td>Вътрешни екипи и сървъри</td><td>Детайлни политики и частен достъп</td></tr>
+          <tr><td>REDVPN</td><td>Малък бизнес и локален съпорт</td><td>Бърза конфигурация, директен контакт и turnkey интеграция</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      RED SOFTWARE TEAM · GDPR и политика за поверителност преди пускане към реални клиенти.
+    </footer>
+  </div>
+</body>
+</html>

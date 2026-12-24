@@ -1,0 +1,8 @@
+[Unit]
+Description=REDVPN Sync WireGuard Peers from PostgreSQL
+After=network.target postgresql.service wg-quick@wg0.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/redvpn-mvp/api/.env
+ExecStart=/opt/redvpn-mvp/server/wg-sync-peers.sh wg0

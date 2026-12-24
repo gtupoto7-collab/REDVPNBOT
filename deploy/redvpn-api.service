@@ -1,0 +1,18 @@
+[Unit]
+Description=REDVPN MVP API Service
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=redvpn
+Group=redvpn
+WorkingDirectory=/opt/redvpn-mvp/api
+EnvironmentFile=/opt/redvpn-mvp/api/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
